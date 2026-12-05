@@ -56,7 +56,6 @@ Publishes `staging` → `main`. No branch guard — can be run from any branch.
    (`staging → main`).** If the merge is rejected (merge commits disallowed, or `main` requires
    linear history): stop and report. **Do not fall back to `--squash`.** Ask the user to enable
    merge commits under Settings → General → Pull Requests → Allow merge commits.
-4. **Slack summary** — same protocol as after `m` in `SKILL.md`.
 
 ### `--pub?`
 

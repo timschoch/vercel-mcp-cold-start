@@ -1,5 +1,4 @@
 {
-  "tier": "sandbox",
   "bundles": [
     "workflow",
     "tech-typescript",
@@ -9,5 +8,10 @@
   "review": {
     "bots": []
   },
-  "skills": []
+  "skills": [],
+  "autoMerge": [
+    "timschoch",
+    "admin-laicadev",
+    "Habits-Family"
+  ]
 }
