@@ -24,7 +24,7 @@ Skip a source that does not apply. Cross-check: a todo marked done without its c
 
 ## 2. Sort
 
-- **Needs you**: only the user can move it. A decision, a question, an approval, a secret, a manual step.
+- **Needs you**: only the user can move it. A decision, a question, an approval, a secret, a manual step. A follow-up the user must react to (file a ticket, fix now, drop) counts too.
 - **Blocked**: waits on something outside. CI, a review, a rate limit, another agent. Name what unblocks it.
 - **Now**: the one item in progress.
 - **Next**: open items, in order.
@@ -37,8 +37,8 @@ Use this shape. Omit an empty section, never print "none". Keep each section to 
 ```markdown
 **Needs you**
 7. Short summary of the problem.
-   7.1 **recommended** option, the one reason that decides it
-   7.2 option, its tradeoff
+   - 7.1 **recommended** option, the one reason that decides it
+   - 7.2 option, its tradeoff
 9. Question in one line?
 
 **Blocked**
@@ -55,6 +55,9 @@ Use this shape. Omit an empty section, never print "none". Keep each section to 
 ```
 
 - A decision keeps the number it first got in the conversation. A new item takes the next free number. Numbering follows `.claude/rules/workflow-dialog.md`.
+- Every Needs-you item is numbered, follow-ups too. Never a plain bullet list the user must react to.
+  - Bad: `**Follow-ups worth a ticket:**` then `- Approve makes two writes...`
+  - Good: `12. Approve makes two writes; a failed post write leaves no post.` with `12.1 **recommended** file a ticket` and `12.2 drop`
 - One sub-item per option. Mark exactly one **recommended**, at the start of its sub-item.
 - Link, never restate: PR, issue, commit, file path.
 - No recap, no timeline, no narrative, no status colors.

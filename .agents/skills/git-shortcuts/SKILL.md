@@ -3,7 +3,7 @@ name: git-shortcuts
 description: >
   Translates shorthand git/GitHub workflow commands into the correct sequence of actions.
   ALWAYS trigger when the user's message contains a "--" prefixed shorthand like:
-  "--c", "--p", "--cp", "--pr", "--prm", "--cppr", "--cpprm", "--ff", "--release", "--pub", "--close" — with or without a trailing "?".
+  "--c", "--p", "--cp", "--pr", "--prm", "--cppr", "--cpprm", "--ff", "--release", "--releasem", "--pub", "--close" — with or without a trailing "?".
   The "--" prefix is required — do NOT trigger on bare letters like "c" or "pr" appearing in normal sentences.
   NEVER invoke this skill autonomously — it MUST always be user-invoked via an explicit "--" shorthand in their message.
 ---
@@ -59,7 +59,7 @@ A wrong base produces a *smaller* diff, and a small diff is what a review report
 | `c`    | Commit — invoke the `/commit` skill (stage relevant files, write a conventional commit message, create the commit)                 |
 | `p`    | Push — `git push origin <current-branch>`                                                                                          |
 | `pr`   | Create PR — `gh pr create` following [PR creation protocol](#pr-creation-protocol) (title + body, `--base "$base"`)                |
-| `m`    | Merge — babysit the PR until it can merge, per [Merge protocol](#merge-protocol). Then offer a Slack summary (see below) |
+| `m`    | Merge — babysit the PR until it can merge, per [Merge protocol](#merge-protocol). Then stop: no follow-up, not even `--close` |
 
 Squash is right for a ticket branch: it dies after merge. An epic merges with a merge commit — squashing would collapse the per-ticket commits that were the reason to open an epic, and release-please reads those commit messages to build the changelog.
 
@@ -121,38 +121,10 @@ All inputs must be prefixed with `--`.
 | `--cpprm` | commit → push → create PR → merge                                                |
 | `--ff`    | fast-forward the current branch from its remote (see below)                      |
 | `--release` | ship the open release PR (see below). `--pub` is the old name and does the same thing |
+| `--releasem` | `--release` without the question in step 2: show what ships, then merge |
 | `--close` | dispose of the current worktree — teardown + remove (see below). No-op under Superset |
 
 Other combinations (e.g. `--m` alone) are unusual — ask the user to confirm before proceeding.
-
-## Slack summary after merge
-
-After every successful `m` (merge):
-
-1. **Resolve the author's Slack user ID:**
-   - Check if `SLACK_USER_ID` is set in the environment (`echo $SLACK_USER_ID`).
-   - If not set: ask the user "Was ist dein Slack-Handle? (z.B. `tim`)" → call `mcp__slack__lookup_user_by_email` or `mcp__slack__users_lookupByUsername` to resolve to a user ID → then ask "Soll ich die ID als `SLACK_USER_ID=<id>` in `.env` speichern?" If yes, append the line to `.env`.
-
-2. Fetch the merged PR details: `gh pr view --json title,url,body`
-
-3. Compose a one-liner (see below), then show it as a preview:
-
-   > Slack #dev: @tim: repo-name -> PostHog läuft jetzt via Reverse Proxy unter `/_s` — kein Adblocker-Problem mehr. <PR-URL>
-   > Posten?
-
-4. If yes: post via `mcp__slack__post_message` with `channel: "#dev"`, using `<@USER_ID>` for the mention so Slack renders it as a clickable @-mention. If no: skip silently.
-
-5. **Wait for the user's response to step 3/4, then stop.** The merge is finished. Do not offer `--close` or any other follow-up — nothing needs cleaning up after a merge.
-
-**Message format:** `<@USER_ID>: <repo-name> -> <one-liner> <PR-URL>`
-
-**Composing the one-liner:** One sentence, present tense, German. Lead with what changed in practice, not the commit type. Append the PR URL after the sentence (not embedded). No bullet points, no emoji unless the PR clearly calls for celebration.
-
-**Example:**
-
-- PR title: `feat: add reverse proxy for PostHog`
-- Body: routes `/_s` to PostHog, avoids adblockers
-- → `<@U0123ABCD>: colin -> PostHog läuft jetzt via Reverse Proxy unter /_s — kein Adblocker-Problem mehr. https://github.com/…`
 
 ## The `--ff` command
 
@@ -179,7 +151,7 @@ No branch guard — can be run from any branch.
    - Not found → stop and report: "Kein offener Release-PR. Es wurde seit dem letzten Release nichts nach `<trunk>` gemerged, oder release-please läuft noch — prüf die Actions."
    - **Never create it by hand.** A hand-made PR carries no version bump and no changelog.
 
-2. **Show what would ship** — `gh pr diff <number> -- CHANGELOG.md` and print the new version from the PR title. Ask: "Release `<version>` mit diesen Änderungen veröffentlichen?" Wait for the answer.
+2. **Show what would ship** — `gh api 'repos/{owner}/{repo}/pulls/<number>/files' --jq '.[] | select(.filename == "CHANGELOG.md") | .patch'` and print the new version from the PR title. Ask: "Release `<version>` mit diesen Änderungen veröffentlichen?" Wait for the answer. `--releasem`: the user already said yes. Print the version and the changelog, do not ask, go on.
 
 3. **Check mergeability** — `gh pr view <number> --json mergeable,mergeStateStatus`
    - `MERGEABLE` → proceed.
@@ -203,9 +175,7 @@ No branch guard — can be run from any branch.
 
    Report the outcome. If the deploy step failed after the tag was created, tell the user the repair path: Actions → the release workflow → Run workflow → enter the tag.
 
-6. **Slack summary** — same protocol as after `m` (see above), with the version in the one-liner.
-
-7. **Deploy annotation** — if the repo annotates deploys in its analytics, remind the user: `[DEPLOY] <tag>` per the repo's analytics conventions.
+6. **Deploy annotation** — if the repo annotates deploys in its analytics, remind the user: `[DEPLOY] <tag>` per the repo's analytics conventions.
 
 ## The `--close` command
 
@@ -253,7 +223,7 @@ Appending `?` to the end of any shorthand replaces the **last action** with an i
 | `pr`        | Check whether a PR is open for the current branch (`gh pr view --json state,mergeable,url`) and report its status and merge-readiness. Do not create a PR.                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | `m`         | Report the PR's merge state instead of merging: `gh pr view --json state,mergeable,mergeStateStatus,baseRefName` plus the merge method that would be used (`--squash`, or `--merge` for an epic into the trunk). Do **not** poll Vercel — a merge deploys nothing.                                                                                                                                                                                                                                                                                    |
 | `ff`        | Report how far the branch is behind/ahead of its remote without updating: `git fetch origin`, then `git rev-list --left-right --count <branch>...origin/<branch>`. Say whether a fast-forward is possible. Do not pull.                                                                                                                                                                                                                                                                                          |
-| `release`   | Inspect the open release PR: version, changelog diff, `mergeable` status. Do not merge. `--pub?` is the same command.                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| `release`   | Inspect the open release PR: version, changelog diff, `mergeable` status. Do not merge. `--pub?` and `--releasem?` are the same command.                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | `close`     | Report what would be disposed: the worktree path, whether Superset owns it, uncommitted changes, and whether the repo provides `wt:remove`. Remove nothing.                                                                                                                                                                                                                                                                                                                                                                                                    |
 
 **Examples:**
