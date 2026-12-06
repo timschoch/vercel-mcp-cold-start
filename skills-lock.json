@@ -3,16 +3,16 @@
   "skills": {
     "1-3-1": {
       "source": "timschoch/skilly",
-      "ref": "v2.1.2",
-      "commit": "0803324b80cbbd106c871a4b6ef0b97f454ec5f1",
+      "ref": "v3.7.1",
+      "commit": "1be700758130d3fdf5e30b24b227f2bc04fcc0a1",
       "sourceType": "github",
       "skillPath": "bundles/workflow/skills/1-3-1/SKILL.md",
       "computedHash": "bb92a3198bc1bffafb984e33c4dbd97cf12fceb2e3a86b72623e941eff781528"
     },
     "afk": {
       "source": "timschoch/skilly",
-      "ref": "v2.1.2",
-      "commit": "0803324b80cbbd106c871a4b6ef0b97f454ec5f1",
+      "ref": "v3.7.1",
+      "commit": "1be700758130d3fdf5e30b24b227f2bc04fcc0a1",
       "sourceType": "github",
       "skillPath": "bundles/workflow/skills/afk/SKILL.md",
       "computedHash": "643f2d352f3e4d6fa6afd24ec0b4690bf5b42df2275fdc76aad0cc7b04ce813e"
@@ -33,16 +33,16 @@
     },
     "audit-agent-history": {
       "source": "timschoch/skilly",
-      "ref": "v2.1.2",
-      "commit": "0803324b80cbbd106c871a4b6ef0b97f454ec5f1",
+      "ref": "v3.7.1",
+      "commit": "1be700758130d3fdf5e30b24b227f2bc04fcc0a1",
       "sourceType": "github",
       "skillPath": "bundles/workflow/skills/audit-agent-history/SKILL.md",
       "computedHash": "e2206fb7d0ccd54279fc980b20f33c9285b523d1e0517cc3f4007318118e13eb"
     },
     "babysit-pr": {
       "source": "timschoch/skilly",
-      "ref": "v2.1.2",
-      "commit": "0803324b80cbbd106c871a4b6ef0b97f454ec5f1",
+      "ref": "v3.7.1",
+      "commit": "1be700758130d3fdf5e30b24b227f2bc04fcc0a1",
       "sourceType": "github",
       "skillPath": "bundles/workflow/skills/babysit-pr/SKILL.md",
       "computedHash": "0abd25012bc55a603c6c401e90a0a6c17f29b5b5347d6e21fa68876c45333df9"
@@ -56,8 +56,8 @@
     },
     "cleanup-merged-branches": {
       "source": "timschoch/skilly",
-      "ref": "v2.1.2",
-      "commit": "0803324b80cbbd106c871a4b6ef0b97f454ec5f1",
+      "ref": "v3.7.1",
+      "commit": "1be700758130d3fdf5e30b24b227f2bc04fcc0a1",
       "sourceType": "github",
       "skillPath": "bundles/workflow/skills/cleanup-merged-branches/SKILL.md",
       "computedHash": "07097c2af3370aed7a771d45b76cf066266a7bcc27ebf747100fe0657c2f265c"
@@ -80,8 +80,8 @@
       "source": "netresearch/context7-skill",
       "sourceType": "github",
       "skillPath": "skills/context7/SKILL.md",
-      "computedHash": "4d6ba3af908340f01c9e66853655571629fefc0d5b9a4e01b697c38f5391523b",
-      "commit": "a1ceea4ed985df144ea83806052f5ef5cca07033"
+      "computedHash": "d98eea6f83a0db6e3b7d0a608fbaa2a41033b1d2578410c9efcd994d81c1519c",
+      "commit": "fe06089774c413f1c291ae9dbd60ee13b0785bd3"
     },
     "deslop": {
       "source": "cursor/plugins",
@@ -104,13 +104,20 @@
       "computedHash": "b78689833404148c769077355e12dbe5ad996a158a1e21e58ddf169e439d9d8c",
       "commit": "2843229a3fcf605b4d9af07ea3b67a8cb552ae8b"
     },
+    "factory-usage": {
+      "source": "timschoch/factory",
+      "commit": "9abcef4abccef8684465c300a0c14e1561d87e98",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/factory-usage/SKILL.md",
+      "computedHash": "3a2b7d2b936c265d53f029444ca4c5bad87eb5fe0442190467b3a23b0c86a616"
+    },
     "git-shortcuts": {
       "source": "timschoch/skilly",
-      "ref": "v2.1.2",
-      "commit": "0803324b80cbbd106c871a4b6ef0b97f454ec5f1",
+      "ref": "v3.7.1",
+      "commit": "1be700758130d3fdf5e30b24b227f2bc04fcc0a1",
       "sourceType": "github",
       "skillPath": "bundles/workflow/skills/git-shortcuts/SKILL.md",
-      "computedHash": "db8699940b854ac2b2cc48746d6ada9481ae1e537e33e540aa8c1bda73ed1b3a"
+      "computedHash": "f0ed1356ba65e7dcac581c01418797d6ac55f964be1d9da62e90f469d836a5da"
     },
     "grilling": {
       "source": "timschoch/mattpocock-skills",
@@ -170,16 +177,16 @@
     },
     "orchestrate": {
       "source": "timschoch/skilly",
-      "ref": "v2.1.2",
-      "commit": "0803324b80cbbd106c871a4b6ef0b97f454ec5f1",
+      "ref": "v3.7.1",
+      "commit": "1be700758130d3fdf5e30b24b227f2bc04fcc0a1",
       "sourceType": "github",
       "skillPath": "bundles/workflow/skills/orchestrate/SKILL.md",
-      "computedHash": "ba64c16c2aa61e85f59e29867a9607c8e88cefa8592b4701cdc4b3429cb5a671"
+      "computedHash": "45963b267fe37802656daeaa10d07f73ed37335100ca38a9b2daf862ae347d7d"
     },
     "plan-critics": {
       "source": "timschoch/skilly",
-      "ref": "v2.1.2",
-      "commit": "0803324b80cbbd106c871a4b6ef0b97f454ec5f1",
+      "ref": "v3.7.1",
+      "commit": "1be700758130d3fdf5e30b24b227f2bc04fcc0a1",
       "sourceType": "github",
       "skillPath": "bundles/workflow/skills/plan-critics/SKILL.md",
       "computedHash": "3c844d4b63d2678793301bfc04d2107994529b71476024821d5c79effb91bc26"
@@ -188,8 +195,8 @@
       "source": "timschoch/mattpocock-skills",
       "sourceType": "github",
       "skillPath": "skills/engineering/pr/SKILL.md",
-      "computedHash": "a66195583d0f9323004cdd4da169f93449071f29023671f3e31a916e740f6861",
-      "commit": "2843229a3fcf605b4d9af07ea3b67a8cb552ae8b"
+      "computedHash": "c3e34bcc725f9427c4691f696ffa5fe15c140738deba674b74b47318ab8526ee",
+      "commit": "9b5fb64c748b1d32564e92f5a157d9d96c12eaaa"
     },
     "principle-encode-lessons-in-structure": {
       "source": "cursor/plugins",
@@ -221,11 +228,11 @@
     },
     "progress": {
       "source": "timschoch/skilly",
-      "ref": "v2.1.2",
-      "commit": "0803324b80cbbd106c871a4b6ef0b97f454ec5f1",
+      "ref": "v3.7.1",
+      "commit": "1be700758130d3fdf5e30b24b227f2bc04fcc0a1",
       "sourceType": "github",
       "skillPath": "bundles/workflow/skills/progress/SKILL.md",
-      "computedHash": "b9d6d3dadcd505c54d359fa78a104a62edeb02f84de52b895d08f172e82d61b5"
+      "computedHash": "8cdea60599e29ed5aa638c2662b995cd0dfacb61ea21e0130f593a09876dd376"
     },
     "prototype": {
       "source": "timschoch/mattpocock-skills",
@@ -243,8 +250,8 @@
     },
     "qa": {
       "source": "timschoch/skilly",
-      "ref": "v2.1.2",
-      "commit": "0803324b80cbbd106c871a4b6ef0b97f454ec5f1",
+      "ref": "v3.7.1",
+      "commit": "1be700758130d3fdf5e30b24b227f2bc04fcc0a1",
       "sourceType": "github",
       "skillPath": "bundles/workflow/skills/qa/SKILL.md",
       "computedHash": "16f9f9daa516a4407a848bc3d2a26cd3c2bbc5d75daa3cf3461bbbab3a7a16c6"
@@ -272,16 +279,16 @@
     },
     "skilly-cli": {
       "source": "timschoch/skilly",
-      "ref": "v2.1.2",
-      "commit": "0803324b80cbbd106c871a4b6ef0b97f454ec5f1",
+      "ref": "v3.7.1",
+      "commit": "1be700758130d3fdf5e30b24b227f2bc04fcc0a1",
       "sourceType": "github",
       "skillPath": "bundles/workflow/skills/skilly-cli/SKILL.md",
       "computedHash": "3b4d2ffd0f82e8ba56a1b1d90d0b1e7960eaaab357223d41159f462e78052077"
     },
     "step-by-step": {
       "source": "timschoch/skilly",
-      "ref": "v2.1.2",
-      "commit": "0803324b80cbbd106c871a4b6ef0b97f454ec5f1",
+      "ref": "v3.7.1",
+      "commit": "1be700758130d3fdf5e30b24b227f2bc04fcc0a1",
       "sourceType": "github",
       "skillPath": "bundles/workflow/skills/step-by-step/SKILL.md",
       "computedHash": "bc11031b21d4aabd8f2178964d6e2b8eaf6ec55c6bdc41a60ba845ea68d40a92"
@@ -302,8 +309,8 @@
     },
     "term-check": {
       "source": "timschoch/skilly",
-      "ref": "v2.1.2",
-      "commit": "0803324b80cbbd106c871a4b6ef0b97f454ec5f1",
+      "ref": "v3.7.1",
+      "commit": "1be700758130d3fdf5e30b24b227f2bc04fcc0a1",
       "sourceType": "github",
       "skillPath": "bundles/workflow/skills/term-check/SKILL.md",
       "computedHash": "f268c1b040677aada1f05dc586a47dba2c3f93bd002f8f1071270b8811901d99"
@@ -366,8 +373,8 @@
     },
     "vercel-cli": {
       "source": "timschoch/skilly",
-      "ref": "v2.1.2",
-      "commit": "0803324b80cbbd106c871a4b6ef0b97f454ec5f1",
+      "ref": "v3.7.1",
+      "commit": "1be700758130d3fdf5e30b24b227f2bc04fcc0a1",
       "sourceType": "github",
       "skillPath": "bundles/tech-vercel/skills/vercel-cli/SKILL.md",
       "computedHash": "fb0a8b4d9123053d4436dedfd8b80dd32a05730a9b8cd02025e782e37326489f"
@@ -388,8 +395,8 @@
     },
     "wdyt": {
       "source": "timschoch/skilly",
-      "ref": "v2.1.2",
-      "commit": "0803324b80cbbd106c871a4b6ef0b97f454ec5f1",
+      "ref": "v3.7.1",
+      "commit": "1be700758130d3fdf5e30b24b227f2bc04fcc0a1",
       "sourceType": "github",
       "skillPath": "bundles/workflow/skills/wdyt/SKILL.md",
       "computedHash": "c8b16bb272efd7257cc9c14afa120d8ac0de50237e3a35818f6681c1bd1e0abc"
@@ -417,8 +424,8 @@
     },
     "writing-rules": {
       "source": "timschoch/skilly",
-      "ref": "v2.1.2",
-      "commit": "0803324b80cbbd106c871a4b6ef0b97f454ec5f1",
+      "ref": "v3.7.1",
+      "commit": "1be700758130d3fdf5e30b24b227f2bc04fcc0a1",
       "sourceType": "github",
       "skillPath": "bundles/workflow/skills/writing-rules/SKILL.md",
       "computedHash": "31b054ee883ed5964424700d93feae46497e19710ac4772b1e70d4627d192210"

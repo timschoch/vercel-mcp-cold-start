@@ -18,8 +18,19 @@ Use this template for writing the PR body:
 
 ## Evidence
 
-- **Before:** <screenshot/output/failing test run>
-  **After:** <screenshot/output/passing test run>
+### <changed thing>
+
+**❌ Before:** <what was wrong>
+
+![<what the screenshot shows>](<image link>)
+
+**✅ After:** <what is right now>
+
+![<what the screenshot shows>](<image link>)
+
+### <changed thing with no UI>
+
+- <the test that failed and now passes, or the output that changed>
 
 ## Merge Danger
 
@@ -157,9 +168,17 @@ You may use one of these, you may use several, it is unlikely you will use all o
 
 ### Evidence
 
-Concrete evidence that the change works. Show a before and after.
+Concrete evidence that the change works. Give each changed thing its own `###` heading with its own before and after. A block of images at the end tells the reviewer nothing: they cannot see which image proves which change.
 
 Screenshots are S-tier - when the environment is set up for it and the change is visual.
+
+- Take one before and one after screenshot per changed thing, of the same view.
+- Crop each one to the changed part: shoot the element, not the page, e.g. `agent-browser screenshot <selector> <file>`.
+- Mark the change: before each shot, outline the changed element in red, e.g. `agent-browser eval "document.querySelector('<selector>').style.outline = '3px solid red'"`.
+- Put each image right under its Before or After line. Its caption says what it shows: the view, the width, the state.
+- Link each image:
+  - When a worker uploads your screenshots for you, as in a factory run, link it by file name: `![<caption>](screenshot:<file>.png)`. The worker swaps in the image URL.
+  - Otherwise, upload the images yourself where the PR's reviewers can see them, and link their URLs.
 
 Execution-based evidence is A-tier. Test results, console output. Show the exact test that now fails and passes, using pseudocode.
 

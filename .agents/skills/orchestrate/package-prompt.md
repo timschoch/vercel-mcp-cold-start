@@ -2,6 +2,13 @@
 
 Build each agent's prompt from this skeleton. Fill `$…`; drop sections that don't apply. Everything sequence-sensitive must be in here — messages sent mid-flight cross with the agent's pushes.
 
+Fill `$REPORT_CHANNEL` per [transport](SKILL.md#agent-transport). An agent has no way back unless the prompt names one.
+
+| Transport | `$REPORT_CHANNEL` |
+| --- | --- |
+| Thread | Send a message to thread `<your own thread id>`, queued behind its current turn. Read your thread id from the host before you spawn. |
+| Subagent | Your final message. It returns to the orchestrator. A question ends your run with the question. The orchestrator answers by continuing you. |
+
 ```
 Run /implement for sub-issue #$N ($TITLE). Full native flow: claim the issue,
 own worktree, TDD, /code-review, open your own PR with "Closes #$N".
@@ -20,6 +27,12 @@ own worktree, TDD, /code-review, open your own PR with "Closes #$N".
 Your sub-issue is your ledger. Post a condensed 🤖 comment whenever anything
 relevant happens or you decide something without the owner:
 `🤖 decision (bot): <one line>` + 2–4 lines why. Types: decision|question|blocker|progress.
+
+## Report channel
+Report to the orchestrator via: $REPORT_CHANNEL
+- On finish: PR URL, head SHA, CI state.
+- On a question or blocker: the question, or the exact error.
+Never end your turn without that report. Idle without a report reads as a stall.
 
 ## Review routing             [subagents only]
 Your /code-review child agents may report their verdicts to the ORCHESTRATOR,
@@ -42,9 +55,8 @@ bugs you will otherwise reintroduce. Re-verify everything you take.
 2. Commit → push → confirm the branch exists on origin.
 3. Open the PR: "Closes #$N". CI runs the repo's checks and decides.
 4. Ledger comment on #$N: 🤖 progress — PR opened, link.
-5. Report PR number + one-line status to the orchestrator.
-On any error: report the exact error to the orchestrator. Never go idle
-silently — idle without a report reads as a stall.
+5. Report over the report channel: PR URL, head SHA, CI state.
+On any error: report the exact error over the report channel.
 
 ## Out of scope
 $OUT_OF_SCOPE  (merging, docs wrap-up, and infra belong to the orchestrator)

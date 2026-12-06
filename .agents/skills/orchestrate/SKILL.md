@@ -20,7 +20,7 @@ Never slice or map the work yourself. The parent issue's sub-issues ARE the work
 
 Start each agent as a thread when your host offers threads. Fall back to a background subagent only when it does not. A thread is visible and steerable by the owner, and its /code-review children report to the thread agent itself — no relay hop.
 
-Either way: one agent per sub-issue, its own worktree, branch `<type>/<description>`, the package prompt as its task.
+Either way: one agent per sub-issue, its own worktree, branch `<type>/<description>`, the package prompt as its task. Fill its report channel for the transport (see [`package-prompt.md`](package-prompt.md)), or the agent finishes silently.
 
 ## Ledger
 
